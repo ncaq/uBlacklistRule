@@ -24,5 +24,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ncaq/nix-composite-action@e6c90d381dfec65ab27193cb8f04559a229f5c04 # v4.0.0
+      - uses: ncaq/nix-composite-action@6c04b4b36fd95ed9cc34a408f02fb3a5d33099cc # v4.1.0
       - run: nix flake check
