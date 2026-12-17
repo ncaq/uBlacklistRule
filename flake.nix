@@ -176,7 +176,14 @@
               shellcheck.enable = true;
               shfmt.enable = true;
               statix.enable = true;
-              typos.enable = true;
+              typos = {
+                enable = true;
+                # 綴りの誤りは報告するだけにして、書き換えさせない。
+                # 固有名詞や識別子が別の語へ黙って書き換わると、
+                # コーディングエージェントなどが変更に気付かず混乱する。
+                # 報告を見て、本当の誤りなら手で直し、正しい表記なら_typos.tomlへ登録する。
+                autoFix = false;
+              };
               zizmor.enable = true;
 
               hlint = {
