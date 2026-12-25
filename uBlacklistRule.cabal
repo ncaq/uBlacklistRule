@@ -117,6 +117,7 @@ test-suite uBlacklistRule-test
 
   build-depends:
     base,
+    containers,
     himari,
     http-conduit,
     sandwich,
