@@ -6,6 +6,7 @@ import Himari
 data UBlacklistPattern
   = UBlacklistPatternHostGroup HostGroup
   | UBlacklistPatternTitle Title
+  | UBlacklistPatternExpression Expression
   deriving (Eq, Ord, Read, Show)
 
 -- | ホストのひとまとまりです。
@@ -24,4 +25,9 @@ data HostGroup
 -- | 正規表現パターンを表します。
 -- Haskell側で処理するわけではないので弱い表現に留まっています。
 newtype Title = Title [Text]
+  deriving (Eq, Ord, Read, Show)
+
+-- | uBlacklistの式(expression)を1行のルールとしてそのまま表します。
+-- Haskell側で処理するわけではないので弱い表現に留まっています。
+newtype Expression = Expression Text
   deriving (Eq, Ord, Read, Show)

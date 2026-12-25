@@ -38,6 +38,8 @@ title/^of \/packages/
 title/^of \/pub/
 title/^of \/ubuntu/
 
+host =~ /^mirrors?\d*[.-][^.]+\./ & !(host =~ /^mirror\.co\.uk\.?$/)
+
 *://*.cfd/*
 *://*.click/*
 *://*.com.au/*
