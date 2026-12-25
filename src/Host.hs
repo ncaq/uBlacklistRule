@@ -29,6 +29,7 @@ makeHostGroups =
   , extensionExplanation
   , wikipedia
   , proxy
+  , deadCopy
   , phishing
   , gtranslate
   ]
@@ -71,6 +72,11 @@ wikipedia = fromFull $ T.lines $(embedStringFile "asset/wikipedia-site.txt")
 -- | webプロキシ。
 proxy :: HostGroup
 proxy = fromFull $ T.lines $(embedStringFile "asset/proxy-site.txt")
+
+-- | 他の分類に当てはまらないデッドコピーなサイト。
+-- 同じ内容を複数のドメインで重複して公開していて、新しい情報を生み出さないもの。
+deadCopy :: HostGroup
+deadCopy = fromFull $ T.lines $(embedStringFile "asset/dead-copy-site.txt")
 
 -- | フィッシングサイト。
 -- キリがない気もしますが、追加できるものは追加しておきます。

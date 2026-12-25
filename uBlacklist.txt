@@ -217,6 +217,9 @@ title/^of \/ubuntu/
 *://*.proxybot.cc/*
 *://*.proxyfly.org/*
 
+*://*.infozaem.com/*
+*://*.uacred.com/*
+
 *://*.10oz.jp/*
 *://*.abbatur.com.br/*
 *://*.abbc.org.au/*
