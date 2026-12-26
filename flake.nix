@@ -258,6 +258,35 @@
                     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.cacert ];
                     SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
                   });
+
+              # コミット済みの`uBlacklist.txt`をuBlacklist本体と同じパーサで読み込んで、
+              # 式の構文と判定を検証する。
+              ruleset-test =
+                let
+                  nodeModules = pkgs.importNpmLock.buildNodeModules {
+                    npmRoot = ./ruleset-test;
+                    inherit (pkgs) nodejs;
+                  };
+                in
+                pkgs.runCommand "ruleset-test"
+                  {
+                    nativeBuildInputs = [ pkgs.nodejs ];
+                    src = pkgs.lib.fileset.toSource {
+                      root = ./.;
+                      fileset = pkgs.lib.fileset.unions [
+                        ./ruleset-test/package.json
+                        ./ruleset-test/uBlacklist.test.ts
+                        ./uBlacklist.txt
+                      ];
+                    };
+                  }
+                  ''
+                    cp -r --no-preserve=mode "$src" source
+                    ln -s ${nodeModules}/node_modules source/ruleset-test/node_modules
+                    cd source/ruleset-test
+                    npm test
+                    touch "$out"
+                  '';
             };
 
           packages = flake.packages // {

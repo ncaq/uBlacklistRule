@@ -36,6 +36,10 @@ cabal.project.local~
 .HTF/
 .ghc.environment.*
 
+# Node.js
+
+node_modules/
+
 # sandwich
 
 test_runs/

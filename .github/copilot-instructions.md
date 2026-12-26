@@ -68,6 +68,15 @@ CLAUDE.md -> .github/copilot-instructions.md
 
 ブロックするもととなるドメインが記述されていることもあります。
 
+### `ruleset-test`
+
+生成済みの`uBlacklist.txt`を上流のパーサである`@ublacklist/ruleset`で読み込んで、
+uBlacklistの式がどのホストに当たるかを確認するTypeScriptのテストが入っています。
+`nix flake check`から実行されます。
+
+`uBlacklist.txt`はコミット済みのものを読むので、
+`src`の式を変えた時は`nix run .`で生成し直してから実行してください。
+
 ### `src`
 
 ブロックするサイトのルールを生成するコードなどが入っています。

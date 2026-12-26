@@ -1,0 +1,14 @@
+{
+  "name": "ublacklist-rule-ruleset-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "uBlacklist.txtを上流のパーサで読み込んで判定を確認するテスト",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test uBlacklist.test.ts"
+  },
+  "dependencies": {
+    "@ublacklist/ruleset": "2.0.1"
+  }
+}
