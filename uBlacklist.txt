@@ -783,6 +783,7 @@ host =~ /^mirrors?\d*[.-][^.]+\./ & !(host =~ /^mirror\.co\.uk\.?$/)
 *://*.devadvisor.io/*
 *://*.develop-bugs.com/*
 *://*.developreference.com/*
+*://*.devpick.it-araiguma.com/*
 *://*.docow.com/*
 *://*.docway.net/*
 *://*.dokry.com/*
@@ -869,7 +870,10 @@ host =~ /^mirrors?\d*[.-][^.]+\./ & !(host =~ /^mirror\.co\.uk\.?$/)
 *://*.knews.vip/*
 *://*.konnichiwasekai.com/*
 *://*.kotaeta.com/*
+*://*.kurage.exbridge.jp/*
+*://*.lainyzine.com/*
 *://*.laptrinhx.com/*
+*://*.leadeas.co.jp/*
 *://*.learnfk.com/*
 *://*.learntutorials.net/*
 *://*.legkovopros.ru/*
