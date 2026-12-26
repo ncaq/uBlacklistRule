@@ -65,6 +65,7 @@ library
   -- cabal-gild: discover ./src
   exposed-modules:
     Code
+    Expression
     Host
     Run
     Title
@@ -110,6 +111,7 @@ test-suite uBlacklistRule-test
   -- cabal-gild: discover ./test --exclude ./test/Main.hs
   other-modules:
     Spec
+    Spec.ExpressionSpec
     Spec.HostSpec
 
   build-tool-depends:
@@ -119,6 +121,7 @@ test-suite uBlacklistRule-test
     base,
     himari,
     http-conduit,
+    raw-strings-qq,
     sandwich,
     text,
     uBlacklistRule,

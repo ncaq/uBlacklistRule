@@ -1,4 +1,4 @@
-module UBlacklist (writeUBlacklistTxt) where
+module UBlacklist (writeUBlacklistTxt, toUBlacklistText) where
 
 import Data.Text qualified as T
 import Data.Text.IO.Utf8 qualified as Utf8
@@ -10,9 +10,11 @@ writeUBlacklistTxt :: (MonadIO m) => [UBlacklistPattern] -> m ()
 writeUBlacklistTxt patterns =
   liftIO . Utf8.writeFile "uBlacklist.txt" $ T.unlines (T.unlines . toUBlacklistText <$> patterns)
 
+-- | パターンをuBlacklistのルールの行たちに変換します。
 toUBlacklistText :: UBlacklistPattern -> [Text]
 toUBlacklistText (UBlacklistPatternHostGroup x) = toMatchAllUrl <$> hostGroupFull x
 toUBlacklistText (UBlacklistPatternTitle (Title x)) = toMatchTitle <$> x
+toUBlacklistText (UBlacklistPatternExpression (Expression x)) = [x]
 
 -- | [Match patterns in extension manifests - Mozilla | MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)
 -- のMatch all HTTPに書き換えます。
