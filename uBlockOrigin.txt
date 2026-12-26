@@ -185,6 +185,9 @@ www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] >
 www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="proxybot.cc"][data-ved]:upward(3)
 www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="proxyfly.org"][data-ved]:upward(3)
 
+www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="infozaem.com"][data-ved]:upward(3)
+www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="uacred.com"][data-ved]:upward(3)
+
 www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="10oz.jp"][data-ved]:upward(3)
 www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="abbatur.com.br"][data-ved]:upward(3)
 www.google.*###main div > div[data-hveid]:not([class]) div[class] > div[class] > a[href*="abbc.org.au"][data-ved]:upward(3)
