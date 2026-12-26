@@ -32,5 +32,11 @@ expressionPattern = [mirrorHostPattern]
 -- `mirror.co.uk`はイギリスの新聞であるDaily Mirrorのドメインなので除外しています。
 -- 購読ルールにunblockのルールを書くと他の購読ルールによるブロックまで打ち消してしまうので、
 -- 式の中の否定で除外しています。
+--
+-- `mirror.co.jp`や`mirror.org.uk`のように2ラベルの公開サフィックスの直下に登録されたドメインは、
+-- `mirror.example.com`のようなサブドメインと正規表現では見分けられないので、
+-- `mirror.xyz`と違って対象になってしまいます。
+-- ミラーサイトではないものが見つかったら、
+-- `mirror.co.uk`と同じように式の中の否定に足してください。
 mirrorHostPattern :: Expression
 mirrorHostPattern = Expression [r|host =~ /^mirrors?\d*[.-][^.]+\./ & !(host =~ /^mirror\.co\.uk\.?$/)|]
